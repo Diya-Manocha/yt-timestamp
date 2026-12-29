@@ -4,8 +4,9 @@ const STORAGE_KEYS = {
   channelName: "timelapse_channel_name",
 };
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
+const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL || "http://localhost:5000"
+).replace(/\/+$/, "");
 
 const scanResultCache = new Map();
 const inFlightRequests = new Map();

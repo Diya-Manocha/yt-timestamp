@@ -570,6 +570,14 @@ app.post("/scan", async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`Server running at port ${PORT}`);
+app.get("/", (req, res) => {
+  res.json({ status: "ok", message: "YT Timestamp backend is running" });
 });
+
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Server running at port ${PORT}`);
+  });
+}
+
+module.exports = app;
